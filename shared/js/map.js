@@ -21,7 +21,9 @@
 export function createMapInstance(opts, bounds, coords) {
     const map = L.map('map', {
         ...opts,
-        maxBounds: bounds
+        maxBounds: bounds,
+        bounceAtZoomLimits: false,
+        maxBoundsViscosity: 1.0
     }).setView(coords, 17);
 
     // Fond de carte OSM commun
