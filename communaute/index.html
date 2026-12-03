@@ -18,6 +18,17 @@
     <div id="app">
         <div id="map"></div>
 
+        <div id="loading-overlay" class="hidden">
+            <div class="loading-spinner"></div>
+            <p>Chargement du campus…</p>
+        </div>
+
+        <div id="data-error" class="hidden">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="data-error-text"></span>
+            <button id="btn-retry-load" class="btn-retry">Réessayer</button>
+        </div>
+
         <div id="ui-layer">
             <div id="bottom-controls">
                 <div class="floating-buttons">
@@ -167,6 +178,8 @@
                 </div>
             </div>
         </div>
+
+        <div id="toast-container"></div>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
