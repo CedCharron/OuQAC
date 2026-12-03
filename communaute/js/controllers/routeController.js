@@ -51,7 +51,9 @@ function buildGraph() {
     state.paths.forEach(path => {
         const u = path.userData.startNode;
         const v = path.userData.endNode;
-        let cost = parseFloat(path.userData.distance) || 1;
+        // Schéma v2 : distance est un nombre (mètres). Plus de fallback || 1 qui masquait les invalides.
+        let cost = Number(path.userData.distance);
+        if (!Number.isFinite(cost) || cost <= 0) return; // chemin invalide : ignoré, pas deviné
 
         // --- Filtre PMR ---
         // Si l'utilisateur choisi PMR et que le chemin ne l'est pas, on l'ignore totalement
