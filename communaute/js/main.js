@@ -44,9 +44,6 @@ import * as UI from './views/ui.js';
 import { state } from './state.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Chargement automatique des données du campus
-    loadGraphData();
-
     // ==========================================
     // GESTION DU MENU DES ÉTAGES
     // ==========================================
@@ -235,6 +232,25 @@ document.addEventListener('DOMContentLoaded', () => {
             openRouteOverlay(); 
         }
     };
+
+    const onRoomClick = (node) => {
+        if (node === state.startNode || node === state.endNode) {
+            return;
+        }
+
+        if (state.endNode === null) {
+            currentSearchTarget = 'end';
+        } else if (state.startNode === null) {
+            currentSearchTarget = 'start';
+        } else {
+            currentSearchTarget = 'end';
+        }
+        
+        selectLocation(node)
+    };
+
+    // Chargement automatique des données du campus
+    loadGraphData(onRoomClick);
 
     searchInput.addEventListener('input', (e) => {
         const val = e.target.value.toLowerCase().trim();

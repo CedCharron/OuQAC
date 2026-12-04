@@ -31,7 +31,7 @@ import { CONFIG } from '../config.js';
 import { state } from '../state.js';
 
 // Fonction pour dessiner le noeud
-export function renderNode(nodeData) {
+export function renderNode(nodeData, onRoomClick) {
     const color = CONFIG.TYPE_COLORS[nodeData.type] || "#000";
     
     const circleIcon = L.divIcon({
@@ -43,9 +43,13 @@ export function renderNode(nodeData) {
 
     const marker = L.marker([nodeData.lat, nodeData.lng], {
         icon: circleIcon,
-        interactive: false
+        interactive: nodeData.type === 'salle'
     });
 
+    if (nodeData.type === 'salle' && onRoomClick) {
+        marker.on('click', () => onRoomClick(marker));
+    }
+    
     marker.userData = nodeData;
     state.nodes.push(marker);
 }

@@ -43,9 +43,10 @@ export function filterMapElements(floorId) {
         const isStart = state.startNode === node;
         const isEnd = state.endNode === node;
         const inRoute = state.activeRouteNodes.includes(node.userData.id);
+        const isRoom = node.userData.type === 'salle' && state.activeRouteNodes.length === 0;
 
         // On affiche si c'est la cible OU dans l'itinéraire, ET que c'est sur le bon étage
-        if ((isTarget || isStart || isEnd || inRoute) && String(node.userData.floor) === String(floorId)) {
+        if ((isTarget || isStart || isEnd || inRoute || isRoom) && String(node.userData.floor) === String(floorId)) {
             if (!map.hasLayer(node)) node.addTo(map);
         } else {
             map.removeLayer(node);

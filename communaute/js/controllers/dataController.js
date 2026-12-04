@@ -34,7 +34,7 @@ import * as PathCtrl from './pathController.js';
 import { state } from '../state.js';
 import { filterMapElements } from '../map.js';
 
-export async function loadGraphData() {
+export async function loadGraphData(onRoomClick) {
     try {
         // Chemin vers graph.json
         const response = await fetch('../graph/graph.json');
@@ -47,7 +47,7 @@ export async function loadGraphData() {
 
         // On dessine tous les nœuds
         if (data.nodes) {
-            data.nodes.forEach(nodeData => NodeCtrl.renderNode(nodeData));
+            data.nodes.forEach(nodeData => NodeCtrl.renderNode(nodeData, onRoomClick));
         }
 
         // Ensuite on dessine les chemins
