@@ -128,6 +128,6 @@ Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour plus de
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat-square&logo=github&logoColor=white)](https://github.com/baptcrp) 
 
 ### Équipe du projet libre (cours 8WEB101, UQAC)
-Malo Besson ([MaleauBSN](https://github.com/MaleauBSN)), Nicolas Derouet, William Lefebvre ([WilliamLefebvreAlma](https://github.com/WilliamLefebvreAlma)) et Noé Devemy.
+Malo Besson ([MaleauBSN](https://github.com/MaleauBSN)), Nicolas Derouet ([SKamRa](https://github.com/SKamRa)), William Lefebvre ([WilliamLefebvreAlma](https://github.com/WilliamLefebvreAlma)) et Noé Devemy ([no-wayyy](https://github.com/no-wayyy)).
 
 *Un grand merci à l'UQAC et à ses étudiants pour l'inspiration derrière ce projet.*
