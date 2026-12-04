@@ -17,10 +17,15 @@
  * raccourcis cliquables.
  * - clearNodeForm() & clearPathForm() : Vident et réinitialisent les champs 
  * des panneaux d'édition lorsqu'un élément est désélectionné.
+ * - fillCategoryOptions(categories) : Construit le menu des catégories de lieux
+ * courants à partir de la configuration partagée (PLACE_CATEGORIES).
  * - updateRoomList() : Gère le moteur de recherche de la barre latérale. 
  * Elle filtre la liste globale des nœuds (state.nodes) selon le texte saisi 
  * et le type sélectionné, puis génère une liste de résultats cliquables 
  * permettant de "téléporter" la caméra sur la salle correspondante.
+ * - renderValidationReport(report, onIssueClick) & hideValidationReport() :
+ * Affichent / masquent le rapport du validateur de graphe. Chaque problème
+ * lié à un nœud ou un chemin devient cliquable (onIssueClick).
  * * FLUX DE DONNÉES / TRAVAIL :
  * 1. Déclenchement : Une fonction de `main.js` ou d'un Contrôleur appelle 
  * une méthode de `ui.js` (ex: lors d'un clic sur la carte ou d'une saisie textuelle).
@@ -38,6 +43,7 @@ import { map, setFloor, filterMapElements } from '../map.js';
 import * as NodeCtrl from '../controllers/nodeController.js';
 import * as PathCtrl from '../controllers/pathController.js';
 import { changeMode } from '../main.js';
+import { formatKeywords } from '../../../shared/js/places.js';
 
 // ==========================================
 // GESTION INTERFACE
@@ -49,6 +55,10 @@ export function fillNodeForm(node) {
     document.getElementById('node-id').value = node.userData.id;
     document.getElementById('node-name').value = node.userData.name;
     document.getElementById('node-type').value = node.userData.type;
+    // Champs de lieu courant (facultatifs : absents sur la plupart des nœuds)
+    document.getElementById('node-featured').checked = node.userData.featured === true;
+    document.getElementById('node-category').value = node.userData.category || '';
+    document.getElementById('node-keywords').value = formatKeywords(node.userData.keywords);
     const pos = node.getLatLng();
     document.getElementById('node-coords').value = `${pos.lat.toFixed(6)}, ${pos.lng.toFixed(6)}`;
 
@@ -103,7 +113,29 @@ export function clearNodeForm() {
     document.getElementById('node-id').value = "";
     document.getElementById('node-name').value = "";
     document.getElementById('node-type').value = "salle";
+    document.getElementById('node-featured').checked = false;
+    document.getElementById('node-category').value = "";
+    document.getElementById('node-keywords').value = "";
     document.getElementById('node-coords').value = "";
+}
+
+// Remplit le menu des catégories de lieux à partir de la configuration partagée
+// (une seule liste pour l'admin et le panel communauté)
+export function fillCategoryOptions(categories) {
+    const select = document.getElementById('node-category');
+    select.innerHTML = '';
+
+    const none = document.createElement('option');
+    none.value = '';
+    none.textContent = 'Aucune';
+    select.appendChild(none);
+
+    categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category.id;
+        option.textContent = category.label;
+        select.appendChild(option);
+    });
 }
 
 // Mise à jour des inputs du formulaire Chemin
@@ -171,4 +203,51 @@ export function updateRoomList() {
 
         container.appendChild(item);
     });
+}
+
+// ==========================================
+// RAPPORT DE VALIDATION DU GRAPHE
+// ==========================================
+
+// Affiche le rapport renvoyé par validateGraph() dans le panneau dédié.
+// onIssueClick(issue) est appelé quand on clique sur un problème localisable.
+export function renderValidationReport(report, onIssueClick) {
+    const panel = document.getElementById('panel-validation');
+    const summary = document.getElementById('validation-summary');
+    const list = document.getElementById('validation-list');
+
+    // Résumé coloré : vert si aucun problème, orange si seulement des avertissements, rouge sinon
+    if (report.issues.length === 0) {
+        summary.textContent = 'Graphe valide : aucun problème détecté.';
+        summary.className = 'validation-ok';
+    } else {
+        summary.textContent = `${report.errorCount} erreur(s), ${report.warningCount} avertissement(s)`;
+        summary.className = report.valid ? 'validation-warning' : 'validation-error';
+    }
+
+    list.innerHTML = '';
+    report.issues.forEach(issue => {
+        const item = document.createElement('div');
+        item.className = `validation-item validation-item-${issue.severity}`;
+
+        // textContent (et non innerHTML) : les noms de salles viennent des données
+        const label = document.createElement('b');
+        label.textContent = issue.severity === 'error' ? 'Erreur' : 'Avertissement';
+        item.appendChild(label);
+        item.appendChild(document.createTextNode(` : ${issue.message}`));
+
+        // Seuls les problèmes qui citent un nœud ou un chemin sont cliquables
+        if (issue.nodeIds.length > 0 || issue.pathIds.length > 0) {
+            item.classList.add('validation-item-clickable');
+            item.title = 'Afficher sur la carte';
+            item.addEventListener('click', () => onIssueClick(issue));
+        }
+        list.appendChild(item);
+    });
+
+    panel.classList.remove('hidden');
+}
+
+export function hideValidationReport() {
+    document.getElementById('panel-validation').classList.add('hidden');
 }
