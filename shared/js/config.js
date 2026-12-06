@@ -16,10 +16,10 @@
 
 export const SHARED_CONFIG = {
     UQAC_COORDS: [48.4204, -71.0526],
-    MAP_BOUNDS: [
-        [48.416396, -71.060311], // Sud-Ouest
-        [48.421910, -71.046623]  // Nord-Est
-    ],
+MAP_BOUNDS: [
+    [48.416396, -71.060311], // Sud-Ouest
+    [48.421910, -71.046623]  // Nord-Est
+],
     
     // Couleurs
     TYPE_COLORS: {
