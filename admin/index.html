@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <!-- Politique de sécurité : seules nos pages et les CDN listés peuvent charger des scripts, styles, polices et images -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://unpkg.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OùQAC - Admin</title>
     
@@ -80,7 +82,7 @@
                     </div>
                     <div class="form-group"><label>Coordonnées</label><input type="text" id="node-coords"></div>
                     
-                    <div class="form-group" id="node-interfloor-container" class="hidden">
+                    <div class="form-group hidden" id="node-interfloor-container">
                         <label>Chemins vers autres niveaux :</label>
                         <div id="node-interfloor-list"></div>
                     </div>
@@ -134,7 +136,7 @@
                 <button class="btn-action" id="btn-save">Sauvegarder</button>
                 <button class="btn-action" id="btn-import">Importer</button>
                 <button class="btn-action" id="btn-validate-graph">Valider le graphe</button>
-                <input type="file" id="import-file" style="display:none" accept=".json" onchange="importGraph(event)">
+                <input type="file" id="import-file" style="display:none" accept=".json">
             </div>
         </div>
 

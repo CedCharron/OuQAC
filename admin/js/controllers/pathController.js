@@ -236,7 +236,7 @@ export function updatePathsAttachedToNode(node) {
 
                 // Si ce chemin est celui actuellement sélectionné, on bouge aussi la ligne rouge
                 if (state.selectedPath === path && highlightLayer) {
-                    highlightLayer.setLatLngs(newLatLngs);
+                    highlightLayer.setLatLngs([nStart.getLatLng(), nEnd.getLatLng()]);
                 }
             }
         }
