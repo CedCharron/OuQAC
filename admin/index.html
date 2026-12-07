@@ -82,7 +82,7 @@
                     </div>
                     <div class="form-group"><label>Coordonnées</label><input type="text" id="node-coords"></div>
                     
-                    <div class="form-group" id="node-interfloor-container" class="hidden">
+                    <div class="form-group hidden" id="node-interfloor-container">
                         <label>Chemins vers autres niveaux :</label>
                         <div id="node-interfloor-list"></div>
                     </div>
@@ -136,7 +136,7 @@
                 <button class="btn-action" id="btn-save">Sauvegarder</button>
                 <button class="btn-action" id="btn-import">Importer</button>
                 <button class="btn-action" id="btn-validate-graph">Valider le graphe</button>
-                <input type="file" id="import-file" style="display:none" accept=".json" onchange="importGraph(event)">
+                <input type="file" id="import-file" style="display:none" accept=".json">
             </div>
         </div>
 
