@@ -27,8 +27,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const graph = JSON.parse(readFileSync(join(root, 'graph', 'graph.json'), 'utf8'));
 
 const { MAP_BOUNDS, TYPE_COLORS } = SHARED_CONFIG;
-const NODE_TYPES = Object.keys(TYPE_COLORS);
-const byId = new Map(graph.nodes.map(n => [n.id, n]));
 // ==========================================
 // OUTILS DE CONSTRUCTION DE GRAPHES
 // ==========================================
