@@ -72,7 +72,9 @@ function buildGraph(nodeById = buildNodeIndex()) {
         const v = path.userData.endNode;
         const nodeA = nodeById.get(u);
         const nodeB = nodeById.get(v);
-        let cost = parseFloat(path.userData.distance) || 1;
+        // Schéma v2 : distance est un nombre (mètres). Plus de fallback || 1 qui masquait les invalides.
+        let cost = Number(path.userData.distance);
+        if (!Number.isFinite(cost) || cost <= 0) return; // chemin invalide : ignoré, pas deviné
 
         // --- Filtre PMR ---
         // Si l'utilisateur a choisi PMR :
