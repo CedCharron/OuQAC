@@ -14,10 +14,11 @@
  */
 
 import { SHARED_CONFIG } from '../../shared/js/config.js';
+import { APP_VERSION } from '../../shared/js/version.js';
 
 export const CONFIG = {
     ...SHARED_CONFIG, // On injecte toutes les variables communes
-    APP_VERSION: "1.1.0",
+    APP_VERSION, // Source unique : shared/js/version.js
     
     // Configuration de la carte (Spécifique Admin)
     MAP_OPTS: {
