@@ -5,6 +5,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
 [![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/miel-uqac/OuQAC/actions/workflows/ci.yml/badge.svg)](https://github.com/miel-uqac/OuQAC/actions/workflows/ci.yml)
 
 **OùQAC** est une application web cartographique interactive conçue pour simplifier la navigation sur le campus de l'UQAC (Université du Québec à Chicoutimi). Pensez-y comme le "Google Maps" interne de l'université.
 
@@ -37,6 +38,7 @@ OùQAC est une **Progressive Web App (PWA)** fonctionnant entièrement côté cl
 * **Propriétés Dynamiques :** Définition des règles pour chaque chemin (distance, intérieur/extérieur, PMR).
 * **Gestion des étages :** Outil visuel pour lier des nœuds entre différents étages (via des marqueurs spécifiques).
 * **Import/Export JSON :** Sauvegarde et chargement de la topologie du campus en un clic.
+* **Validation du graphe :** Détection des nœuds isolés, morceaux déconnectés, liaisons d'étage incorrectes et salles injoignables en mode PMR, avec navigation directe vers l'élément fautif ([documentation](docs/validation-graphe.md)).
 
 ---
 
@@ -91,6 +93,25 @@ Pour faire tourner un petit serveur local très facilement, nous utilisons Pytho
    *(Note : sur certains systèmes, la commande peut être `python3 -m http.server`)*
 5. **Ouvrir l'application :** Lancez votre navigateur et allez à l'adresse `http://localhost:8000`. Vous pourrez y voir le site et naviguer vers `/communaute/` ou `/admin/`.
 
+### 3. Tests et analyse statique
+Les tests (validateur de graphe, PWA, lieux courants, liens) utilisent le lanceur intégré à Node.js (version 20.19 ou plus). L'analyse statique utilise ESLint, qui s'installe avec `npm` :
+```bash
+npm install     # une seule fois : installe ESLint
+npm test        # node --test tests/*.test.js
+npm run lint    # ESLint sur tout le code
+```
+Ces deux commandes sont aussi exécutées automatiquement par GitHub Actions (`.github/workflows/ci.yml`) à chaque pull request.
+
+### 4. Branches et pull requests
+On ne travaille jamais directement sur `main`. Chaque travail se fait sur une branche `feat/…`, `fix/…`, `docs/…` ou `chore/…` créée depuis `projet-libre-8web101`, puis proposée par pull request vers cette même branche, une fois que `npm test` et `npm run lint` passent.
+
+### 5. Mode hors ligne (PWA)
+Le panel communauté fonctionne hors ligne grâce à un service worker (`communaute/sw.js`) qui garde en cache la page, le graphe et les plans. Après avoir **modifié un plan SVG** ou **ajouté/renommé un fichier** du panel, incrémentez `CACHE_VERSION` dans `communaute/sw.js` et mettez à jour `PRECACHE_URLS`, puis vérifiez :
+```bash
+node --test tests/pwa.test.js
+```
+Pendant le développement, cochez « Update on reload » dans l'onglet *Application > Service workers* des outils de développement. Détails : [docs/pwa.md](docs/pwa.md).
+
 📖 **Avant de plonger dans le code :** Pour bien comprendre la structure des fichiers, le rôle de chaque dossier et la logique globale, **[consultez la page Architecture de notre Wiki](../../wiki/Architecture-d'OùQAC)**.
 
 ---
@@ -105,5 +126,8 @@ Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour plus de
 
 **Baptiste Crepon** - *Créateur & Développeur Principal*
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat-square&logo=github&logoColor=white)](https://github.com/baptcrp) 
+
+### Équipe du projet libre (cours 8WEB101, UQAC)
+Malo Besson ([MaleauBSN](https://github.com/MaleauBSN)), Nicolas Derouet ([SKamRa](https://github.com/SKamRa)), William Lefebvre ([WilliamLefebvreAlma](https://github.com/WilliamLefebvreAlma)) et Noé Devemy ([no-wayyy](https://github.com/no-wayyy)).
 
 *Un grand merci à l'UQAC et à ses étudiants pour l'inspiration derrière ce projet.*
