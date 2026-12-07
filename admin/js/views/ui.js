@@ -88,7 +88,13 @@ export function fillNodeForm(node) {
 
             const item = document.createElement('div');
             item.className = 'room-item';
-            item.innerHTML = `➔ Vers <b>${otherName}</b> <br><small>Niveau ${otherFloor} (${p.userData.type})</small>`;
+            // createElement + textContent (et non innerHTML) : le nom du nœud vient des données
+            // (graph.json ou import) et ne doit jamais être interprété comme du HTML.
+            const targetName = document.createElement('b');
+            targetName.textContent = otherName;
+            const details = document.createElement('small');
+            details.textContent = `Niveau ${otherFloor} (${p.userData.type})`;
+            item.append('➔ Vers ', targetName, document.createElement('br'), details);
             item.style.border = "1px solid #ddd";
             item.style.marginBottom = "5px";
             item.style.borderRadius = "4px";
@@ -188,7 +194,12 @@ export function updateRoomList() {
         const item = document.createElement('div');
         item.className = 'room-item';
         // Affichage de l'étage pour plus de clarté dans la liste
-        item.innerHTML = `<b>${node.userData.name}</b> <small>(${node.userData.type} - Niveau ${nodeFloor})</small>`;
+        // textContent (et non innerHTML) : le nom du nœud vient des données, pas du code
+        const nodeName = document.createElement('b');
+        nodeName.textContent = node.userData.name;
+        const nodeDetails = document.createElement('small');
+        nodeDetails.textContent = `(${node.userData.type} - Niveau ${nodeFloor})`;
+        item.append(nodeName, ' ', nodeDetails);
         
         item.addEventListener('click', () => {
             // Redirection vers le nœud
