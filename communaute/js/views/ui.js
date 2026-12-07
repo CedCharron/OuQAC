@@ -13,6 +13,9 @@
  * - renderSearchResults(filteredNodes, container, selectCallback) : Génère et 
  * injecte dynamiquement la liste cliquable des salles correspondant à la 
  * recherche de l'utilisateur.
+ * - renderCommonPlaces(places, container, selectCallback) : Génère la liste
+ * "Lieux courants" à partir des nœuds marqués dans l'admin (un vrai bouton
+ * par lieu, avec sa catégorie), ou un message si aucun lieu n'est marqué.
  * - updateNavigationCard(step, index, totalSteps) : Met à jour le bandeau 
  * supérieur de guidage GPS. Elle analyse intelligemment le texte de l'étape 
  * ("gauche", "ascenseur", "sortir") pour afficher automatiquement la bonne 
@@ -23,6 +26,8 @@
  * - setupSwipeToClose(overlayElement, minimizeCallback) : Implémente la physique 
  * tactile native (Touch Events). Elle permet à l'utilisateur de fermer les panneaux 
  * superposés (overlays) d'un simple glissement de doigt vers le bas (swipe-down).
+ * - showMessage(text) : Affiche un bandeau temporaire (6 s), par exemple quand
+ * un lien ?vers= désigne un lieu introuvable.
  * * FLUX DE DONNÉES / TRAVAIL :
  * 1. Écoute passive : Ce module ne décide de rien. Il attend d'être appelé 
  * par `main.js` (suite à un clic) ou par la boucle de navigation.
@@ -32,6 +37,8 @@
  * `hidden` ou `active`) et modifie les styles en ligne (`transform: translateY`) 
  * pour créer une expérience utilisateur fluide sans recharger la page.
  **/
+
+import { CONFIG } from '../config.js';
 
 // Rendu des résultats de recherche
 export function renderSearchResults(filteredNodes, container, selectCallback) {
@@ -49,6 +56,40 @@ export function renderSearchResults(filteredNodes, container, selectCallback) {
     }
 }
 
+// Rendu de la liste des lieux courants (nœuds marqués "featured" dans l'admin)
+export function renderCommonPlaces(places, container, selectCallback) {
+    container.innerHTML = '';
+
+    // Aucun lieu marqué : un message plutôt qu'une liste vide (ou des boutons inopérants)
+    if (places.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'location-empty';
+        empty.textContent = 'Aucun lieu courant pour le moment.';
+        container.appendChild(empty);
+        return;
+    }
+
+    places.forEach(place => {
+        // Un vrai <button> : atteignable au clavier et annoncé comme bouton par les lecteurs d'écran
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'location-item place-button';
+        button.textContent = place.name;
+
+        // Libellé de la catégorie, s'il est connu (ex. " · Restauration")
+        const category = CONFIG.PLACE_CATEGORIES.find(c => c.id === place.category);
+        if (category) {
+            const label = document.createElement('small');
+            label.className = 'place-category';
+            label.textContent = ` · ${category.label}`;
+            button.appendChild(label);
+        }
+
+        button.addEventListener('click', () => selectCallback(place));
+        container.appendChild(button);
+    });
+}
+
 // Mise à jour de la carte GPS (Instructions en haut de l'écran)
 export function updateNavigationCard(step, index, totalSteps) {
     const stepTitle = document.getElementById('step-title');
@@ -64,8 +105,8 @@ export function updateNavigationCard(step, index, totalSteps) {
 
     if (stepText.includes("départ")) { iconClass = "fa-location-dot"; title = "Départ"; }
     else if (stepText.includes("arrivée")) { iconClass = "fa-flag-checkered"; title = "Arrivée"; }
-    else if (stepText.includes("ascenseur")) { iconClass = "fa-elevator"; title = "Changement d'étage"; }
-    else if (stepText.includes("escalier")) { iconClass = "fa-stairs"; title = "Changement d'étage"; }
+    else if (stepText.includes("ascenseur")) { iconClass = "fa-elevator"; title = "Changement de niveau"; }
+    else if (stepText.includes("escalier")) { iconClass = "fa-stairs"; title = "Changement de niveau"; }
     else if (stepText.includes("gauche")) { iconClass = "fa-arrow-turn-down fa-rotate-90"; title = "Tourner à gauche"; }
     else if (stepText.includes("droite")) { iconClass = "fa-arrow-turn-up fa-rotate-90"; title = "Tourner à droite"; }
     else if (stepText.includes("sortir") || stepText.includes("entrer")) { iconClass = "fa-door-open"; title = "Porte"; }
@@ -107,6 +148,16 @@ export function toggleNavigationMode(isActive) {
 }
 
 // Ajout de la mécanique de Swipe sur les menus
+// Bandeau de message temporaire (role="status" : lu par les lecteurs d'écran)
+let messageTimer = null;
+export function showMessage(text) {
+    const box = document.getElementById('app-message');
+    box.textContent = text;
+    box.classList.remove('hidden');
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(() => box.classList.add('hidden'), 6000);
+}
+
 export function setupSwipeToClose(overlayElement, minimizeCallback) {
     let startY = 0, currentY = 0, isDragging = false;
 

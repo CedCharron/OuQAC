@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <!-- Politique de sécurité : seules nos pages et les CDN listés peuvent charger des scripts, styles, polices et images -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://unpkg.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OùQAC - Admin</title>
     
@@ -20,14 +22,14 @@
 
             <div id="selector">
                 <select name="layers" id="sel-layer">
-                    <option value="0">Étage 1</option>
-                    <option value="1">Étage 2</option>
-                    <option value="2">Étage 3</option>
-                    <option value="3">Étage 4</option>
-                    <option value="4">Étage 5</option>
-                    <option value="5">Étage 6</option>
-                    <option value="6">Étage 7</option>
-                    <option value="7">Étage 8</option>
+                    <option value="0">Niveau 0</option>
+                    <option value="1">Niveau 1</option>
+                    <option value="2">Niveau 2</option>
+                    <option value="3">Niveau 3</option>
+                    <option value="4">Niveau 4</option>
+                    <option value="5">Niveau 5</option>
+                    <option value="6">Niveau 6</option>
+                    <option value="7">Niveau 7</option>
                 </select>
             </div>
 
@@ -67,10 +69,21 @@
                             <option value="wc">Toilettes</option>
                         </select>
                     </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="node-featured"> Lieu courant (affiché dans la liste du panel communauté)</label>
+                    </div>
+                    <div class="form-group">
+                        <label>Catégorie</label>
+                        <select id="node-category"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mots-clés (séparés par des virgules)</label>
+                        <input type="text" id="node-keywords" placeholder="manger, café, repas">
+                    </div>
                     <div class="form-group"><label>Coordonnées</label><input type="text" id="node-coords"></div>
                     
                     <div class="form-group hidden" id="node-interfloor-container">
-                        <label>Chemins vers autres étages :</label>
+                        <label>Chemins vers autres niveaux :</label>
                         <div id="node-interfloor-list"></div>
                     </div>
 
@@ -110,9 +123,19 @@
                 </div>
             </div>
 
+            <div id="panel-validation" class="hidden">
+                <div id="validation-header">
+                    <h3>Validation du graphe</h3>
+                    <button id="btn-close-validation" title="Fermer le rapport">×</button>
+                </div>
+                <div id="validation-summary"></div>
+                <div id="validation-list"></div>
+            </div>
+
             <div id="actions">
                 <button class="btn-action" id="btn-save">Sauvegarder</button>
                 <button class="btn-action" id="btn-import">Importer</button>
+                <button class="btn-action" id="btn-validate-graph">Valider le graphe</button>
                 <input type="file" id="import-file" style="display:none" accept=".json">
             </div>
         </div>

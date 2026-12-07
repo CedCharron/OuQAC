@@ -2,11 +2,25 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <!-- Politique de sécurité : seules nos pages et les CDN listés peuvent charger des scripts, styles, polices et images -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://unpkg.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     
+    <!-- Version standard lue par Chrome ; la version "apple-" reste pour Safari iOS -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="OùQAC">
+
+    <!-- PWA : identité de l'application installée (voir docs/pwa.md) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#6b8915">
+    <!-- Icône de l'onglet : sans cette balise, le navigateur demande /favicon.ico
+         à la racine du serveur, qui n'existe pas (erreur 404) -->
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <!-- iOS n'utilise pas les icônes du manifest et remplit la transparence
+         en noir : on lui donne l'icône à fond plein -->
+    <link rel="apple-touch-icon" href="icons/icon-maskable-512.png">
     
     <title>OùQAC</title>
     
@@ -27,17 +41,17 @@
                     
                     <div class="layer-menu-container">
                         <div id="floor-menu" class="hidden">
-                            <button class="floor-btn" data-floor="7">8</button>
-                            <button class="floor-btn" data-floor="6">7</button>
-                            <button class="floor-btn" data-floor="5">6</button>
-                            <button class="floor-btn" data-floor="4">5</button>
-                            <button class="floor-btn" data-floor="3">4</button>
-                            <button class="floor-btn" data-floor="2">3</button>
-                            <button class="floor-btn" data-floor="1">2</button>
-                            <button class="floor-btn active" data-floor="0">1</button>
+                            <button class="floor-btn" data-floor="7" title="Niveau 7" aria-label="Niveau 7">7</button>
+                            <button class="floor-btn" data-floor="6" title="Niveau 6" aria-label="Niveau 6">6</button>
+                            <button class="floor-btn" data-floor="5" title="Niveau 5" aria-label="Niveau 5">5</button>
+                            <button class="floor-btn" data-floor="4" title="Niveau 4" aria-label="Niveau 4">4</button>
+                            <button class="floor-btn" data-floor="3" title="Niveau 3" aria-label="Niveau 3">3</button>
+                            <button class="floor-btn" data-floor="2" title="Niveau 2" aria-label="Niveau 2">2</button>
+                            <button class="floor-btn" data-floor="1" title="Niveau 1" aria-label="Niveau 1">1</button>
+                            <button class="floor-btn active" data-floor="0" title="Niveau 0" aria-label="Niveau 0">0</button>
                         </div>
 
-                        <button class="btn-icon btn-layers" id="btn-toggle-floors" title="Changer d'étage">
+                        <button class="btn-icon btn-layers" id="btn-toggle-floors" title="Changer de niveau">
                             <i class="fa-solid fa-layer-group"></i>
                         </button>
                     </div>
@@ -103,21 +117,8 @@
                 <div class="search-content">
                     <div id="common-places">
                         <h3 class="search-section-title">Lieux courants</h3>
-                        <div class="location-list">
-                            <div class="location-item">Cafétéria</div>
-                            <div class="location-item">Bibliothèque</div>
-                            <div class="location-item">Le Cube</div>
-                            <div class="location-item">Pavillon Sportif</div>
-                            <div class="location-item">Bureau du registraire</div>
-                            <div class="location-item">Accueil</div>
-                            <div class="location-item">BarUQAC</div>
-                            <div class="location-item">Centre Social</div>
-                            <div class="location-item">Coopsco</div>
-                            <div class="location-item">Mage-UQAC</div>
-                            <div class="location-item">L'Escale</div>
-                            <div class="location-item">SAE</div>
-                            <div class="location-item">Sécurité</div>
-                        </div>
+                        <!-- Généré par main.js à partir des nœuds marqués "Lieu courant" dans l'admin -->
+                        <div class="location-list" id="common-places-list"></div>
                     </div>
 
                     <div id="search-results" class="hidden">
@@ -169,9 +170,14 @@
         </div>
     </div>
 
+    <!-- Messages temporaires (ex. lieu introuvable dans un lien), annoncés par les lecteurs d'écran -->
+    <div id="app-message" class="app-message hidden" role="status" aria-live="polite"></div>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet-imageoverlay-rotated@0.1.4/Leaflet.ImageOverlay.Rotated.js"></script>
     
+    <!-- PWA : enregistrement du service worker (fonctionnement hors ligne) -->
+    <script src="js/pwa.js" defer></script>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
