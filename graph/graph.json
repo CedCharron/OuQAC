@@ -1,7 +1,7 @@
 {
     "metadata": {
         "name": "OùQAC - Map Data",
-        "date": "2026-12-07 19 h 08 min 32 s",
+        "date": "2026-12-07 19 h 27 min 17 s",
         "version": "1.1.0",
         "schemaVersion": 2,
         "university": "UQAC"
@@ -44,8 +44,8 @@
             "name": "P2-Escalier-2",
             "type": "escalier",
             "floor": "2",
-            "lat": 48.42012048869407,
-            "lng": -71.05277627683903
+            "lat": 48.420121,
+            "lng": -71.052775
         },
         {
             "id": "node_1776213098238",
@@ -84,8 +84,8 @@
             "name": "P2-CE2",
             "type": "couloir",
             "floor": "2",
-            "lat": 48.4201398467431,
-            "lng": -71.05282221051687
+            "lat": 48.420139,
+            "lng": -71.052826
         },
         {
             "id": "node_1776213430030",
@@ -97,35 +97,35 @@
         },
         {
             "id": "node_1776214213051",
-            "name": "P2-3040",
+            "name": "P2-1",
             "type": "salle",
             "floor": "2",
-            "lat": 48.42038994801341,
-            "lng": -71.05266932381113
+            "lat": 48.42040596914655,
+            "lng": -71.05263680008552
         },
         {
             "id": "node_1776214219987",
-            "name": "P2-3045",
+            "name": "P2-2",
             "type": "salle",
             "floor": "2",
-            "lat": 48.42037771042254,
-            "lng": -71.05268105853213
+            "lat": 48.42033974590845,
+            "lng": -71.05269963076951
         },
         {
             "id": "node_1776214225553",
-            "name": "P2-3080",
+            "name": "P2-3",
             "type": "salle",
             "floor": "2",
-            "lat": 48.420253112052286,
-            "lng": -71.0528071160773
+            "lat": 48.420280060272866,
+            "lng": -71.05276933700807
         },
         {
             "id": "node_1776214230341",
-            "name": "P2-3100",
+            "name": "P2-4",
             "type": "salle",
             "floor": "2",
-            "lat": 48.420187912146055,
-            "lng": -71.05281282668817
+            "lat": 48.42019864229369,
+            "lng": -71.052839769623
         },
         {
             "id": "node_1776214247002",
@@ -140,16 +140,24 @@
             "name": "P2-C3",
             "type": "couloir",
             "floor": "2",
-            "lat": 48.42022040654549,
-            "lng": -71.05275145956148
+            "lat": 48.4202600312162,
+            "lng": -71.05270963182186
         },
         {
             "id": "node_1776214258007",
             "name": "P2-C2",
             "type": "couloir",
             "floor": "2",
-            "lat": 48.420360344824275,
-            "lng": -71.05261803267256
+            "lat": 48.42032543247506,
+            "lng": -71.0526532857299
+        },
+        {
+            "id": "node_1776214264415",
+            "name": "P2-C1",
+            "type": "couloir",
+            "floor": "2",
+            "lat": 48.42038683458632,
+            "lng": -71.05259522676896
         },
         {
             "id": "node_1776214328244",
@@ -268,8 +276,8 @@
             "name": "P3-Escalier-1",
             "type": "escalier",
             "floor": "3",
-            "lat": 48.420462486868765,
-            "lng": -71.05251409113407
+            "lat": 48.420465,
+            "lng": -71.052514
         },
         {
             "id": "node_P3_ESCALIER_2",
@@ -292,8 +300,8 @@
             "name": "P3-Passerelle-PSS",
             "type": "couloir",
             "floor": "3",
-            "lat": 48.42046828744185,
-            "lng": -71.05263681622421
+            "lat": 48.4205266044357,
+            "lng": -71.05272045096164
         },
         {
             "id": "node_P3_CA",
@@ -316,72 +324,72 @@
             "name": "P3-CE1",
             "type": "couloir",
             "floor": "3",
-            "lat": 48.42042421432327,
-            "lng": -71.05253554812744
+            "lat": 48.420446,
+            "lng": -71.052533
         },
         {
             "id": "node_P3_1",
-            "name": "P3-3020",
+            "name": "P3-1",
             "type": "salle",
             "floor": "3",
-            "lat": 48.42044511971699,
-            "lng": -71.05260596199666
+            "lat": 48.42040596914655,
+            "lng": -71.05263680008552
         },
         {
             "id": "node_P3_2",
-            "name": "P3-3060",
+            "name": "P3-2",
             "type": "salle",
             "floor": "3",
-            "lat": 48.42030584877473,
-            "lng": -71.05268307313018
+            "lat": 48.42033974590845,
+            "lng": -71.05269963076951
         },
         {
             "id": "node_P3_3",
-            "name": "P3-3070",
+            "name": "P3-3",
             "type": "salle",
             "floor": "3",
-            "lat": 48.420267126344,
-            "lng": -71.05273504387115
+            "lat": 48.420280060272866,
+            "lng": -71.05276933700807
         },
         {
             "id": "node_P3_4",
-            "name": "P3-3090",
+            "name": "P3-4",
             "type": "salle",
             "floor": "3",
-            "lat": 48.42016077331321,
-            "lng": -71.05282455942948
+            "lat": 48.42019864229369,
+            "lng": -71.052839769623
         },
         {
             "id": "node_P3_C4",
             "name": "P3-C4",
             "type": "couloir",
             "floor": "3",
-            "lat": 48.420155429168545,
-            "lng": -71.05281047206267
+            "lat": 48.42017901017036,
+            "lng": -71.05279169812523
         },
         {
             "id": "node_P3_C3",
             "name": "P3-C3",
             "type": "couloir",
             "floor": "3",
-            "lat": 48.42024621065172,
-            "lng": -71.05271994892252
+            "lat": 48.4202600312162,
+            "lng": -71.05270963182186
         },
         {
             "id": "node_P3_C2",
             "name": "P3-C2",
             "type": "couloir",
             "floor": "3",
-            "lat": 48.420297835623664,
-            "lng": -71.05266697297537
+            "lat": 48.42032543247506,
+            "lng": -71.0526532857299
         },
         {
             "id": "node_P3_C1",
             "name": "P3-C1",
             "type": "couloir",
             "floor": "3",
-            "lat": 48.42038861271368,
-            "lng": -71.05257108751002
+            "lat": 48.42039264855043,
+            "lng": -71.05258826327128
         },
         {
             "id": "node_P4_ESCALIER_1",
@@ -406,6 +414,14 @@
             "floor": "4",
             "lat": 48.420076,
             "lng": -71.052877
+        },
+        {
+            "id": "node_P4_PASSERELLE_PSS",
+            "name": "P4-Passerelle-PSS",
+            "type": "couloir",
+            "floor": "4",
+            "lat": 48.4205266044357,
+            "lng": -71.05272045096164
         },
         {
             "id": "node_P4_CA",
@@ -433,7 +449,7 @@
         },
         {
             "id": "node_P4_1",
-            "name": "P4-3070",
+            "name": "P4-1",
             "type": "salle",
             "floor": "4",
             "lat": 48.42040596914655,
@@ -441,59 +457,59 @@
         },
         {
             "id": "node_P4_2",
-            "name": "P4-3210",
+            "name": "P4-2",
             "type": "salle",
             "floor": "4",
-            "lat": 48.420338326299955,
-            "lng": -71.05270854981701
+            "lat": 48.42033974590845,
+            "lng": -71.05269963076951
         },
         {
             "id": "node_P4_3",
-            "name": "P4-3220",
+            "name": "P4-3",
             "type": "salle",
             "floor": "4",
-            "lat": 48.4202657916497,
-            "lng": -71.05274476529506
+            "lat": 48.420280060272866,
+            "lng": -71.05276933700807
         },
         {
             "id": "node_P4_4",
-            "name": "P4-3240",
+            "name": "P4-4",
             "type": "salle",
             "floor": "4",
-            "lat": 48.42022350403602,
-            "lng": -71.05285338831193
+            "lat": 48.42019864229369,
+            "lng": -71.052839769623
         },
         {
             "id": "node_P4_C4",
             "name": "P4-C4",
             "type": "couloir",
             "floor": "4",
-            "lat": 48.4202016986502,
-            "lng": -71.05277292747157
+            "lat": 48.42017901017036,
+            "lng": -71.05279169812523
         },
         {
             "id": "node_P4_C3",
             "name": "P4-C3",
             "type": "couloir",
             "floor": "4",
-            "lat": 48.42025510861633,
-            "lng": -71.0527206194182
+            "lat": 48.4202600312162,
+            "lng": -71.05270963182186
         },
         {
             "id": "node_P4_C2",
             "name": "P4-C2",
             "type": "couloir",
             "floor": "4",
-            "lat": 48.42031251834513,
-            "lng": -71.05266865082665
+            "lat": 48.42032543247506,
+            "lng": -71.0526532857299
         },
         {
             "id": "node_P4_C1",
             "name": "P4-C1",
             "type": "couloir",
             "floor": "4",
-            "lat": 48.42038149582155,
-            "lng": -71.05259790858202
+            "lat": 48.42039264855043,
+            "lng": -71.05258826327128
         },
         {
             "id": "node_1796661413422",
@@ -564,8 +580,8 @@
             "name": "toilettes_2_1_e2",
             "type": "wc",
             "floor": "2",
-            "lat": 48.42028583251095,
-            "lng": -71.05234574686304
+            "lat": 48.4202858136427,
+            "lng": -71.05234678817709
         },
         {
             "id": "node_1796661668776",
@@ -1568,60 +1584,140 @@
             "lng": -71.05196423794663
         },
         {
-            "id": "node_1796688079650",
+            "id": "node_1796689441116",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.41995571924928,
+            "lng": -71.05243817339294
+        },
+        {
+            "id": "node_1796689445476",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.41993703341172,
+            "lng": -71.0524569456885
+        },
+        {
+            "id": "node_1796689448043",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.41987741664593,
+            "lng": -71.05232017610659
+        },
+        {
+            "id": "node_1796689450304",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.42014168744877,
+            "lng": -71.05204395518624
+        },
+        {
+            "id": "node_1796689453526",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.42028136417637,
+            "lng": -71.05238601497486
+        },
+        {
+            "id": "node_1796689456515",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.42006018951635,
+            "lng": -71.05261064918798
+        },
+        {
+            "id": "node_1796689459185",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.42000767766737,
+            "lng": -71.05265893121278
+        },
+        {
+            "id": "node_1796689468703",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.42032808988361,
+            "lng": -71.05241015519537
+        },
+        {
+            "id": "node_1796689475397",
+            "name": "",
+            "type": "couloir",
+            "floor": "0",
+            "lat": 48.420402407197614,
+            "lng": -71.05256438029058
+        },
+        {
+            "id": "node_1796689556667",
             "name": "",
             "type": "couloir",
             "floor": "2",
-            "lat": 48.42024531695977,
-            "lng": -71.05281483353707
+            "lat": 48.419861386068625,
+            "lng": -71.05230540766676
         },
         {
-            "id": "node_1796688115778",
+            "id": "node_1796689561071",
             "name": "",
             "type": "couloir",
             "floor": "2",
-            "lat": 48.42038371805493,
-            "lng": -71.05267502344871
+            "lat": 48.419824772894515,
+            "lng": -71.05226062340031
         },
         {
-            "id": "node_1796688289775",
+            "id": "node_1796689564717",
             "name": "",
             "type": "couloir",
-            "floor": "3",
-            "lat": 48.420251769871214,
-            "lng": -71.05273403221675
+            "floor": "2",
+            "lat": 48.419726865214564,
+            "lng": -71.05235450003708
         },
         {
-            "id": "node_1796688383513",
+            "id": "node_1796689572288",
             "name": "",
             "type": "couloir",
-            "floor": "3",
-            "lat": 48.420452028394386,
-            "lng": -71.05259925121375
+            "floor": "2",
+            "lat": 48.4201390180536,
+            "lng": -71.05204658852452
         },
         {
-            "id": "node_1796688454923",
+            "id": "node_1796689577905",
             "name": "",
             "type": "couloir",
-            "floor": "4",
-            "lat": 48.42039973830304,
-            "lng": -71.05264250160785
+            "floor": "2",
+            "lat": 48.420237343848584,
+            "lng": -71.05227460755468
         },
         {
-            "id": "node_1796688457855",
+            "id": "node_1796689580702",
             "name": "",
             "type": "couloir",
-            "floor": "4",
-            "lat": 48.42033142844112,
-            "lng": -71.05271358082551
+            "floor": "2",
+            "lat": 48.42025513977936,
+            "lng": -71.05231751565881
         },
         {
-            "id": "node_1796688463108",
+            "id": "node_1796689583018",
             "name": "",
             "type": "couloir",
-            "floor": "4",
-            "lat": 48.42023040848297,
-            "lng": -71.05284634960611
+            "floor": "2",
+            "lat": 48.42027471529604,
+            "lng": -71.05235774200642
+        },
+        {
+            "id": "node_1796689604510",
+            "name": "",
+            "type": "couloir",
+            "floor": "2",
+            "lat": 48.42038019424092,
+            "lng": -71.0526011625428
         }
     ],
     "paths": [
@@ -1698,11 +1794,43 @@
             "isPmr": true
         },
         {
+            "id": "path_1776214270873",
+            "startNode": "node_1776213430030",
+            "endNode": "node_1776214264415",
+            "type": "indoor",
+            "distance": 7.2,
+            "isPmr": true
+        },
+        {
+            "id": "path_1776214272758",
+            "startNode": "node_1776214264415",
+            "endNode": "node_1776214213051",
+            "type": "indoor",
+            "distance": 3.88,
+            "isPmr": true
+        },
+        {
+            "id": "path_1776214275005",
+            "startNode": "node_1776214219987",
+            "endNode": "node_1776214258007",
+            "type": "indoor",
+            "distance": 3.77,
+            "isPmr": true
+        },
+        {
             "id": "path_1776214280023",
             "startNode": "node_1776214252474",
             "endNode": "node_1776214258007",
             "type": "indoor",
             "distance": 8.38,
+            "isPmr": true
+        },
+        {
+            "id": "path_1776214281661",
+            "startNode": "node_1776214225553",
+            "endNode": "node_1776214252474",
+            "type": "indoor",
+            "distance": 4.94,
             "isPmr": true
         },
         {
@@ -1882,11 +2010,35 @@
             "isPmr": true
         },
         {
+            "id": "path_P3_PASSERELLE_PSS_P3_CE1",
+            "startNode": "node_P3_PASSERELLE_PSS",
+            "endNode": "node_P3_CE1",
+            "type": "indoor",
+            "distance": 16.48,
+            "isPmr": true
+        },
+        {
             "id": "path_P3_CE1_P3_C1",
             "startNode": "node_P3_CE1",
             "endNode": "node_P3_C1",
             "type": "indoor",
             "distance": 7.2,
+            "isPmr": true
+        },
+        {
+            "id": "path_P3_C1_P3_1",
+            "startNode": "node_P3_C1",
+            "endNode": "node_P3_1",
+            "type": "indoor",
+            "distance": 3.88,
+            "isPmr": true
+        },
+        {
+            "id": "path_P3_2_P3_C2",
+            "startNode": "node_P3_2",
+            "endNode": "node_P3_C2",
+            "type": "indoor",
+            "distance": 3.77,
             "isPmr": true
         },
         {
@@ -1903,6 +2055,14 @@
             "endNode": "node_P3_C2",
             "type": "indoor",
             "distance": 8.38,
+            "isPmr": true
+        },
+        {
+            "id": "path_P3_3_P3_C3",
+            "startNode": "node_P3_3",
+            "endNode": "node_P3_C3",
+            "type": "indoor",
+            "distance": 4.94,
             "isPmr": true
         },
         {
@@ -1962,11 +2122,35 @@
             "isPmr": true
         },
         {
+            "id": "path_P4_PASSERELLE_PSS_P4_CE1",
+            "startNode": "node_P4_PASSERELLE_PSS",
+            "endNode": "node_P4_CE1",
+            "type": "indoor",
+            "distance": 16.48,
+            "isPmr": true
+        },
+        {
             "id": "path_P4_CE1_P4_C1",
             "startNode": "node_P4_CE1",
             "endNode": "node_P4_C1",
             "type": "indoor",
             "distance": 7.2,
+            "isPmr": true
+        },
+        {
+            "id": "path_P4_C1_P4_1",
+            "startNode": "node_P4_C1",
+            "endNode": "node_P4_1",
+            "type": "indoor",
+            "distance": 3.88,
+            "isPmr": true
+        },
+        {
+            "id": "path_P4_2_P4_C2",
+            "startNode": "node_P4_2",
+            "endNode": "node_P4_C2",
+            "type": "indoor",
+            "distance": 3.77,
             "isPmr": true
         },
         {
@@ -1999,6 +2183,14 @@
             "endNode": "node_P4_C3",
             "type": "indoor",
             "distance": 10.86,
+            "isPmr": true
+        },
+        {
+            "id": "path_P4_4_P4_C4",
+            "startNode": "node_P4_4",
+            "endNode": "node_P4_C4",
+            "type": "indoor",
+            "distance": 4.17,
             "isPmr": true
         },
         {
@@ -3130,147 +3322,219 @@
             "isPmr": true
         },
         {
-            "id": "path_1796688136462",
+            "id": "path_1796689486802",
+            "startNode": "node_1796661413422",
+            "endNode": "node_1796689441116",
+            "type": "indoor",
+            "distance": 1.94,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689488620",
+            "startNode": "node_1796689441116",
+            "endNode": "node_1796689445476",
+            "type": "indoor",
+            "distance": 2.5,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689489811",
+            "startNode": "node_1796689445476",
+            "endNode": "node_1796689448043",
+            "type": "indoor",
+            "distance": 12.08,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689491319",
+            "startNode": "node_1796689448043",
+            "endNode": "node_1796689450304",
+            "type": "indoor",
+            "distance": 35.76,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689495283",
+            "startNode": "node_1796689450304",
+            "endNode": "node_1796689453526",
+            "type": "indoor",
+            "distance": 29.64,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689496810",
+            "startNode": "node_1796689453526",
+            "endNode": "node_1796689456515",
+            "type": "indoor",
+            "distance": 29.66,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689497688",
+            "startNode": "node_1796689456515",
+            "endNode": "node_1796661484193",
+            "type": "indoor",
+            "distance": 3.75,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689498647",
+            "startNode": "node_1796689456515",
+            "endNode": "node_1796689459185",
+            "type": "indoor",
+            "distance": 6.84,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689499851",
+            "startNode": "node_1796689459185",
+            "endNode": "node_1796661439923",
+            "type": "indoor",
+            "distance": 3.53,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689501389",
+            "startNode": "node_1796689459185",
+            "endNode": "node_P0_CA",
+            "type": "indoor",
+            "distance": 17.86,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689507512",
+            "startNode": "node_1796689453526",
+            "endNode": "node_1796689468703",
+            "type": "indoor",
+            "distance": 5.49,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689511423",
+            "startNode": "node_1796689468703",
+            "endNode": "node_1796689475397",
+            "type": "indoor",
+            "distance": 14.06,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689512848",
+            "startNode": "node_1796689475397",
+            "endNode": "node_P0_ESCALIER_1",
+            "type": "indoor",
+            "distance": 7.87,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689608780",
+            "startNode": "node_1776214264415",
+            "endNode": "node_1796689604510",
+            "type": "indoor",
+            "distance": 0.86,
+            "isPmr": true
+        },
+        {
+            "id": "path_1796689610105",
             "startNode": "node_1776214258007",
-            "endNode": "node_1796688115778",
+            "endNode": "node_1796689604510",
             "type": "indoor",
-            "distance": 4.94,
+            "distance": 7.2,
             "isPmr": true
         },
         {
-            "id": "path_1796688137719",
-            "startNode": "node_1796688115778",
-            "endNode": "node_1776214213051",
+            "id": "path_1796689611380",
+            "startNode": "node_1796689604510",
+            "endNode": "node_1796689583018",
             "type": "indoor",
-            "distance": 0.81,
+            "distance": 21.45,
             "isPmr": true
         },
         {
-            "id": "path_1796688138667",
-            "startNode": "node_1796688115778",
-            "endNode": "node_1776214219987",
+            "id": "path_1796689612426",
+            "startNode": "node_1796689583018",
+            "endNode": "node_1796661646501",
             "type": "indoor",
-            "distance": 0.8,
+            "distance": 1.48,
             "isPmr": true
         },
         {
-            "id": "path_1796688140689",
-            "startNode": "node_1776214258007",
-            "endNode": "node_1776213430030",
+            "id": "path_1796689614106",
+            "startNode": "node_1796689583018",
+            "endNode": "node_1796689580702",
             "type": "indoor",
-            "distance": 11.41,
+            "distance": 3.68,
             "isPmr": true
         },
         {
-            "id": "path_1796688144011",
-            "startNode": "node_1776214252474",
-            "endNode": "node_1796688079650",
+            "id": "path_1796689616360",
+            "startNode": "node_1796689580702",
+            "endNode": "node_1796661668776",
             "type": "indoor",
-            "distance": 5.44,
+            "distance": 1.64,
             "isPmr": true
         },
         {
-            "id": "path_1796688144898",
-            "startNode": "node_1796688079650",
-            "endNode": "node_1776214225553",
+            "id": "path_1796689618687",
+            "startNode": "node_1796689580702",
+            "endNode": "node_1796689577905",
             "type": "indoor",
-            "distance": 1.04,
+            "distance": 3.73,
             "isPmr": true
         },
         {
-            "id": "path_1796688372113",
-            "startNode": "node_P3_C2",
-            "endNode": "node_P3_2",
+            "id": "path_1796689619729",
+            "startNode": "node_1796689577905",
+            "endNode": "node_1796661678691",
             "type": "indoor",
-            "distance": 1.49,
+            "distance": 1.61,
             "isPmr": true
         },
         {
-            "id": "path_1796688374183",
-            "startNode": "node_P3_C3",
-            "endNode": "node_1796688289775",
+            "id": "path_1796689621682",
+            "startNode": "node_1796689577905",
+            "endNode": "node_1796689572288",
             "type": "indoor",
-            "distance": 1.21,
+            "distance": 20.07,
             "isPmr": true
         },
         {
-            "id": "path_1796688375278",
-            "startNode": "node_1796688289775",
-            "endNode": "node_P3_3",
+            "id": "path_1796689624206",
+            "startNode": "node_1796689572288",
+            "endNode": "node_1796689556667",
             "type": "indoor",
-            "distance": 1.71,
+            "distance": 36.3,
             "isPmr": true
         },
         {
-            "id": "path_1796688389179",
-            "startNode": "node_P3_CE1",
-            "endNode": "node_1796688383513",
+            "id": "path_1796689625191",
+            "startNode": "node_1796689556667",
+            "endNode": "node_1796689561071",
             "type": "indoor",
-            "distance": 5.63,
+            "distance": 5.24,
             "isPmr": true
         },
         {
-            "id": "path_1796688390362",
-            "startNode": "node_1796688383513",
-            "endNode": "node_P3_PASSERELLE_PSS",
+            "id": "path_1796689626756",
+            "startNode": "node_1796689556667",
+            "endNode": "node_1776213394464",
             "type": "indoor",
-            "distance": 3.31,
+            "distance": 48.59,
             "isPmr": true
         },
         {
-            "id": "path_1796688392352",
-            "startNode": "node_1796688383513",
-            "endNode": "node_P3_1",
+            "id": "path_1796689628484",
+            "startNode": "node_1796689561071",
+            "endNode": "node_1796689564717",
             "type": "indoor",
-            "distance": 0.91,
+            "distance": 12.9,
             "isPmr": true
         },
         {
-            "id": "path_1796688481650",
-            "startNode": "node_P4_C1",
-            "endNode": "node_1796688454923",
+            "id": "path_1796689630309",
+            "startNode": "node_1796689564717",
+            "endNode": "node_1796661607105",
             "type": "indoor",
-            "distance": 3.87,
-            "isPmr": true
-        },
-        {
-            "id": "path_1796688482926",
-            "startNode": "node_1796688454923",
-            "endNode": "node_P4_1",
-            "type": "indoor",
-            "distance": 0.81,
-            "isPmr": true
-        },
-        {
-            "id": "path_1796688490191",
-            "startNode": "node_P4_C2",
-            "endNode": "node_1796688457855",
-            "type": "indoor",
-            "distance": 3.93,
-            "isPmr": true
-        },
-        {
-            "id": "path_1796688491640",
-            "startNode": "node_1796688457855",
-            "endNode": "node_P4_2",
-            "type": "indoor",
-            "distance": 0.85,
-            "isPmr": true
-        },
-        {
-            "id": "path_1796688500971",
-            "startNode": "node_P4_C4",
-            "endNode": "node_1796688463108",
-            "type": "indoor",
-            "distance": 6.29,
-            "isPmr": true
-        },
-        {
-            "id": "path_1796688502535",
-            "startNode": "node_P4_4",
-            "endNode": "node_1796688463108",
-            "type": "indoor",
-            "distance": 0.93,
+            "distance": 1.12,
             "isPmr": true
         }
     ]
