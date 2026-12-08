@@ -18,7 +18,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateGraph } from '../shared/js/graphValidator.js';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 
+import { SHARED_CONFIG } from '../shared/js/config.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const graph = JSON.parse(readFileSync(join(root, 'graph', 'graph.json'), 'utf8'));
+
+const { MAP_BOUNDS, TYPE_COLORS } = SHARED_CONFIG;
 // ==========================================
 // OUTILS DE CONSTRUCTION DE GRAPHES
 // ==========================================
@@ -89,6 +97,23 @@ test('des données inexploitables donnent une seule erreur, sans exception', () 
 
 test('un graphe vide est valide', () => {
     assert.equal(validateGraph({ nodes: [], paths: [] }).valid, true);
+});
+
+test('metadata.schemaVersion vaut 2', () => {
+    assert.equal(graph.metadata.schemaVersion, 2);
+});
+
+test('tous les noeuds sont dans MAP_BOUNDS', () => {
+    const lats = MAP_BOUNDS.map(b => b[0]);
+    const lngs = MAP_BOUNDS.map(b => b[1]);
+    const latMin = Math.min(...lats), latMax = Math.max(...lats);
+    const lngMin = Math.min(...lngs), lngMax = Math.max(...lngs);
+    for (const n of graph.nodes) {
+        assert.ok(
+            n.lat >= latMin && n.lat <= latMax && n.lng >= lngMin && n.lng <= lngMax,
+            'noeud hors MAP_BOUNDS: ${n.name} (${n.lat}, ${n.lng})'
+        );
+    }
 });
 
 // ==========================================
