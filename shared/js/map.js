@@ -37,7 +37,7 @@ export function createMapInstance(opts, bounds, coords) {
         dragging: true,
         touchZoom: 'center',
         trackResize: false,
-        zoomAnimation: false,
+        zoomAnimation: true,
         fadeAnimation: false,
     }).setView(coords, 17);
 
