@@ -41,14 +41,20 @@ export function createMapInstance(opts, bounds, coords) {
         fadeAnimation: false,
     }).setView(coords, 17);
 
-    // Fond de carte OSM commun
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxNativeZoom: 19,
-    maxZoom: 22,
-    updateWhenZooming: true,
-    keepBuffer: 4,
-    attribution: '© OpenStreetMap'
-}).addTo(map);
+// Fond de carte OSM commun
+const tileLayer = L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxNativeZoom: 19,
+        maxZoom: 22,
+        updateWhenZooming: true,
+        keepBuffer: 4,
+        attribution: '© OpenStreetMap'
+    }
+).addTo(map);
+
+// Empêche la suppression systématique des tuiles
+// lors de la réinitialisation de la vue
+map.off('viewprereset', tileLayer._invalidateAll, tileLayer);
 
     // Projection des limites géographiques au zoom 0
     const nw = map.project(limits.getNorthWest(), 0);
