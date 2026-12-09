@@ -45,7 +45,7 @@ export function createMapInstance(opts, bounds, coords) {
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxNativeZoom: 19,
     maxZoom: 22,
-    updateWhenZooming: false,
+    updateWhenZooming: true,
     keepBuffer: 4,
     attribution: '© OpenStreetMap'
 }).addTo(map);
