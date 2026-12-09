@@ -24,7 +24,7 @@
 export function createMapInstance(opts, bounds, coords) {
 
     // Limites géographiques originales
-    const limits = L.latLngBounds(bounds)
+    const limits = L.latLngBounds(bounds);
 
     // Initialisation de la carte
     const map = L.map('map', {
@@ -38,23 +38,15 @@ export function createMapInstance(opts, bounds, coords) {
         touchZoom: 'center',
         trackResize: false,
         zoomAnimation: false,
-        fadeAnimation: false,
+        fadeAnimation: false
     }).setView(coords, 17);
 
-// Fond de carte OSM commun
-const tileLayer = L.tileLayer(
-    'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Fond de carte OSM commun
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxNativeZoom: 19,
         maxZoom: 22,
-        updateWhenZooming: true,
-        keepBuffer: 4,
         attribution: '© OpenStreetMap'
-    }
-).addTo(map);
-
-// Empêche la suppression systématique des tuiles
-// lors de la réinitialisation de la vue
-map.off('viewprereset', tileLayer._invalidateAll, tileLayer);
+    }).addTo(map);
 
     // Projection des limites géographiques au zoom 0
     const nw = map.project(limits.getNorthWest(), 0);
@@ -100,13 +92,16 @@ map.off('viewprereset', tileLayer._invalidateAll, tileLayer);
             size.y / boundsHeight
         );
 
-const aspectRatio = size.x / size.y;
+        // Ajustement du cadrage selon les proportions de l'écran
+        const aspectRatio = size.x / size.y;
 
-const zoomOffset = aspectRatio > 1.4 ? -0.65 : -0.05;
-const requiredZoom = Math.min(
-    map.getScaleZoom(scale, 0) + zoomOffset,
-    map.getMaxZoom()
-);
+        const zoomOffset = aspectRatio > 1.4 ? -0.65 : -0.05;
+
+        // Calcul du zoom minimal
+        const requiredZoom = Math.min(
+            map.getScaleZoom(scale, 0) + zoomOffset,
+            map.getMaxZoom()
+        );
 
         const actualScale = map.getZoomScale(requiredZoom, 0);
 
