@@ -36,15 +36,19 @@ export function createMapInstance(opts, bounds, coords) {
         inertia: false,
         dragging: true,
         touchZoom: 'center',
-        trackResize: false
+        trackResize: false,
+        zoomAnimation: false,
+        fadeAnimation: false,
     }).setView(coords, 17);
 
     // Fond de carte OSM commun
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxNativeZoom: 19,
-        maxZoom: 22,
-        attribution: '© OpenStreetMap'
-    }).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxNativeZoom: 19,
+    maxZoom: 22,
+    updateWhenZooming: false,
+    keepBuffer: 4,
+    attribution: '© OpenStreetMap'
+}).addTo(map);
 
     // Projection des limites géographiques au zoom 0
     const nw = map.project(limits.getNorthWest(), 0);
